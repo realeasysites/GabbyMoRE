@@ -5,7 +5,7 @@
   onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
 
   // gentle reveal
-  const els = document.querySelectorAll('.sec-head, .agent, .letter-card, .path, .rev-photo, .rev-copy, .contact-copy, .contact-form');
+  const els = document.querySelectorAll('.sec-head, .agent, .story-cover, .story-copy, .letter-card, .path, .rev-photo, .rev-copy, .contact-copy, .contact-form');
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
     els.forEach(el => { el.classList.add('reveal'); io.observe(el); });
@@ -40,6 +40,16 @@
       } finally { btn.disabled = false; btn.textContent = label; }
     });
   });
+
+  // gallery lightbox
+  const lb = document.querySelector('.lightbox');
+  if (lb && lb.showModal) {
+    const lbImg = lb.querySelector('img');
+    document.querySelectorAll('.gal-item').forEach(b => b.addEventListener('click', () => {
+      lbImg.src = b.dataset.full; lbImg.alt = b.querySelector('img').alt; lb.showModal();
+    }));
+    lb.addEventListener('click', () => lb.close());
+  }
 
   // ---------- live Instagram feeds ----------
   const loaded = {};

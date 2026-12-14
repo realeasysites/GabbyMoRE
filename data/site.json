@@ -42,8 +42,8 @@
       "instagram": "gabbysellsrochester",
       "tiktok": "gabrielledimauro",
       "facebook": "https://www.facebook.com/Gabrielle.marino.10",
-      "bio": "Gabby is half of the team and the half you have probably already seen on your feed. She brings the energy, the eye for a great listing, and the follow-through that keeps a deal moving from first showing to closing day.",
-      "_confirm": "Bio is a draft. Confirm wording.",
+      "bio": "Before real estate, Gabby ran property management for more than 350 residential and commercial units, with degrees in biochemistry and pre-pharmacy. She got licensed at the end of 2020, built her business fast, and knows exactly what makes a property worth buying.",
+      "_confirm": "Bio drawn from their May 2026 Real Producers feature. Confirm wording.",
       "license": "10401339826",
       "zillow": "https://www.zillow.com/profile/gabbydimauro/"
     },
@@ -59,8 +59,8 @@
       "instagram": "mo_stlyrealestate",
       "tiktok": "",
       "facebook": "https://www.facebook.com/mo.castro.9",
-      "bio": "Mo is the other half: the steady voice on the other end of the phone. Clients say he answers every question with knowledge and confidence, so you always know where your deal stands.",
-      "_confirm": "Bio is a draft. Confirm wording.",
+      "bio": "Mo spent nearly two decades in the service industry, bartending and then managing a restaurant, before getting his license in October 2020. Clients say he answers every question with knowledge and confidence, so you always know where your deal stands.",
+      "_confirm": "Bio drawn from their May 2026 Real Producers feature. Confirm wording.",
       "license": "10401353668"
     }
   ],
@@ -96,5 +96,61 @@
     }
   ],
   "_reviewsNote": "CONFIRM: add 4–6 real Google/Zillow reviews (with first name + town) once Gabby & Mo send them.",
-  "_serviceAreaNote": "Taken from towns in Gabby's listings on revolutionroc.com. Confirm."
+  "_serviceAreaNote": "Taken from towns in Gabby's listings on revolutionroc.com. Confirm.",
+  "story": {
+    "kicker": "Since kindergarten",
+    "heading": "Friends first. <em>Partners second.</em>",
+    "paragraphs": [
+      "Gabby and Mo met in kindergarten and grew up half a mile apart. Long before either of them sold a house, they had decades of trust between them.",
+      "Both got licensed in 2020, right in the middle of COVID. When Gabby's business grew past what one person could handle, teaming up with the friend she'd known her whole life was the obvious move.",
+      "Ask Mo to describe the partnership and he'll give you one word: organic."
+    ]
+  },
+  "featured": {
+    "title": "Greater Rochester Real Producers",
+    "issue": "May 2026 cover",
+    "image": "/img/real-producers-cover.jpg"
+  },
+  "gallery": [
+    {
+      "src": "/img/gabby-sold-sign.jpg",
+      "alt": "Gabby with a SOLD sign"
+    },
+    {
+      "src": "/img/kitchen-duo.jpg",
+      "alt": "Mo and Gabby in a listing's kitchen"
+    },
+    {
+      "src": "/img/doorway-duo.jpg",
+      "alt": "Mo and Gabby in a front doorway"
+    },
+    {
+      "src": "/img/gabby-studio-chair.jpg",
+      "alt": "Gabby in a studio portrait"
+    },
+    {
+      "src": "/img/studio-duo-fun.jpg",
+      "alt": "Gabby and Mo goofing off in the studio"
+    },
+    {
+      "src": "/img/gabby-sold-walk.jpg",
+      "alt": "Gabby walking a SOLD sign up to a house"
+    },
+    {
+      "src": "/img/stair-duo.jpg",
+      "alt": "Mo and Gabby on a staircase landing"
+    },
+    {
+      "src": "/img/gabby-coffee.jpg",
+      "alt": "Gabby at a kitchen island with coffee"
+    },
+    {
+      "src": "/img/front-door-duo.jpg",
+      "alt": "Mo and Gabby at a front entry"
+    },
+    {
+      "src": "/img/gabby-studio-bw.jpg",
+      "alt": "Black and white portrait of Gabby"
+    }
+  ]
 }

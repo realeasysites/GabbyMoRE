@@ -59,7 +59,7 @@
   <!-- HERO: magazine cover -->
   <section class="cover" aria-label="Introduction">
     <div class="cover-type">
-      <p class="kicker">Rochester, NY &nbsp;·&nbsp; <%= b.name %></p>
+      <p class="kicker">Rochester, NY &nbsp;·&nbsp; <%= b.name %> <span class="hide-sm">&nbsp;·&nbsp; As seen in Real Producers</span></p>
       <h1>
         <span class="cover-l1">Gabby</span>
         <span class="cover-l2"><em>&amp;</em> Mo</span>
@@ -108,6 +108,20 @@
         </div>
       </article>
       <% }) %>
+    </div>
+  </section>
+
+  <!-- STORY + FEATURE -->
+  <section class="story" aria-labelledby="story-h">
+    <figure class="story-cover">
+      <img src="<%= site.featured.image %>" alt="Gabby DiMauro and Mike Moriarty on the cover of <%= site.featured.title %>" width="810" height="1080" loading="lazy">
+      <figcaption>As featured: <strong><%= site.featured.title %></strong>, <%= site.featured.issue %></figcaption>
+    </figure>
+    <div class="story-copy">
+      <p class="kicker"><%= site.story.kicker %></p>
+      <h2 id="story-h"><%- site.story.heading %></h2>
+      <% site.story.paragraphs.forEach((p, i) => { %><p<%- i === site.story.paragraphs.length - 1 ? ' class="story-punch"' : '' %>><%= p %></p><% }) %>
+      <p class="story-badge"><span>On the cover</span><%= site.featured.title %> · <%= site.featured.issue.replace(' cover','') %></p>
     </div>
   </section>
 
@@ -175,6 +189,17 @@
         <blockquote><p><%= r.quote %></p><footer><%= r.who %> · worked with <%= r.agent === 'mo' ? 'Mo' : 'Gabby' %></footer></blockquote>
       <% }) %>
     </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery" aria-label="Photos">
+    <header class="sec-head"><p class="kicker">Behind the deals</p><h2>On the job, <em>in the wild.</em></h2></header>
+    <div class="gal">
+      <% site.gallery.forEach((g, i) => { %>
+        <button class="gal-item" data-full="<%= g.src %>" aria-label="Open photo: <%= g.alt %>"><img src="<%= g.src %>" alt="<%= g.alt %>" loading="lazy"></button>
+      <% }) %>
+    </div>
+    <dialog class="lightbox" aria-label="Photo"><button class="lb-close" aria-label="Close">×</button><img alt=""></dialog>
   </section>
 
   <!-- LIVE FEED -->

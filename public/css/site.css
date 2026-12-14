@@ -157,6 +157,7 @@ p{margin:0 0 1em}
 .reviews blockquote footer{font-size:13px;color:var(--muted);margin-top:8px;letter-spacing:.04em}
 
 .rev-more{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:36px 0 12px}
+.rev-embeds{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;align-items:start}
 .rev-embeds .instagram-media{min-width:0!important;max-width:460px!important;width:100%!important;margin:0!important}
 
 /* feed */

@@ -6,5 +6,8 @@
   },
   "facebookPage": "https://www.facebook.com/forsalebygabrielle/",
   "_facebookNote": "Facebook's page feed plugin only works with a Facebook Page (not a personal profile). If Gabby & Mo make a team Page, put its URL here and the live Facebook feed turns on.",
-  "facebookLabel": "Gabby on Facebook"
+  "facebookLabel": "Gabby on Facebook",
+  "reviewPosts": [
+    "https://www.instagram.com/p/DbavyVMsmKL/"
+  ]
 }

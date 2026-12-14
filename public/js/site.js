@@ -51,6 +51,13 @@
     lb.addEventListener('click', () => lb.close());
   }
 
+  // review posts: load Instagram's embed script once the reviews come into view
+  const revEmb = document.querySelector('.rev-embeds');
+  if (revEmb) {
+    const go = () => { if (window.instgrm) return window.instgrm.Embeds.process(); const s = document.createElement('script'); s.async = true; s.src = 'https://www.instagram.com/embed.js'; document.body.appendChild(s); };
+    if ('IntersectionObserver' in window) { const ro = new IntersectionObserver(es => { if (es[0].isIntersecting) { go(); ro.disconnect(); } }, { rootMargin: '600px' }); ro.observe(revEmb); } else go();
+  }
+
   // ---------- live Instagram feeds ----------
   const loaded = {};
   const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

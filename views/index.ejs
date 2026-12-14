@@ -1,0 +1,278 @@
+<%
+  const [gabby, mo] = site.agents;
+  const b = site.brokerage;
+  const firstPhone = site.agents.find(a => a.phoneHref) || null;
+  const callHref = firstPhone ? 'tel:' + firstPhone.phoneHref : 'tel:' + b.phoneHref;
+  const title = `${site.teamName} | Rochester, NY Realtors with ${b.name}`;
+  const desc = `Gabrielle DiMauro and Mike “Mo” Moriarty: a two-person Rochester, NY real estate team with ${b.name}. Buy, sell, or get a free home value from people who actually pick up the phone.`;
+%><!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %></title>
+  <meta name="description" content="<%= desc %>">
+  <link rel="canonical" href="<%= siteUrl %>/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="<%= title %>">
+  <meta property="og:description" content="<%= desc %>">
+  <meta property="og:url" content="<%= siteUrl %>/">
+  <meta property="og:image" content="<%= siteUrl %>/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#121212">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css?v=1">
+  <script type="application/ld+json"><%- JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'RealEstateAgent',
+    name: `${site.teamName}: ${gabby.name.replace(/[“”]/g,'"')} & ${mo.name.replace(/[“”]/g,'"')}`,
+    url: siteUrl + '/',
+    image: siteUrl + '/img/team.jpg',
+    telephone: b.phone,
+    areaServed: 'Rochester, NY',
+    parentOrganization: { '@type': 'RealEstateAgent', name: b.name, url: b.url },
+    address: { '@type': 'PostalAddress', streetAddress: '574 Empire Blvd', addressLocality: 'Rochester', addressRegion: 'NY', postalCode: '14609', addressCountry: 'US' },
+    sameAs: site.agents.flatMap(a => [a.instagram && 'https://www.instagram.com/' + a.instagram, a.tiktok && 'https://www.tiktok.com/@' + a.tiktok, a.facebook]).filter(Boolean)
+  }) %></script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top" id="top">
+  <a class="wordmark" href="#top" aria-label="<%= site.teamName %> home">Gabby <em>&amp;</em> Mo</a>
+  <nav class="nav" aria-label="Main">
+    <a href="#team">The team</a>
+    <a href="#sell">Sell</a>
+    <a href="#buy">Buy</a>
+    <a href="#feed">The feed</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="btn btn-ink top-call" href="<%= callHref %>">Call us</a>
+</header>
+
+<main id="main">
+
+  <!-- HERO: magazine cover -->
+  <section class="cover" aria-label="Introduction">
+    <div class="cover-type">
+      <p class="kicker">Rochester, NY &nbsp;·&nbsp; <%= b.name %></p>
+      <h1>
+        <span class="cover-l1">Gabby</span>
+        <span class="cover-l2"><em>&amp;</em> Mo</span>
+      </h1>
+      <p class="cover-sub">Two people. One phone call. Every Rochester deal handled like it's our own house on the line.</p>
+      <div class="cover-ctas">
+        <a class="btn btn-ink" href="#sell">What's my home worth?</a>
+        <a class="btn btn-line" href="#buy">Start my search</a>
+      </div>
+    </div>
+    <figure class="cover-photo">
+      <img src="/img/team.jpg" srcset="/img/team-sm.jpg 800w, /img/team.jpg 1400w" sizes="(max-width: 900px) 92vw, 46vw"
+           alt="Gabrielle DiMauro and Mike Moriarty of Revolution Real Estate" width="1400" height="1866" fetchpriority="high">
+    </figure>
+  </section>
+
+  <!-- STATS RIBBON -->
+  <section class="ribbon" aria-label="Results">
+    <% site.stats.forEach(s => { %>
+      <div class="stat"><strong><%= s.value %></strong><span><%= s.label %></span></div>
+    <% }) %>
+  </section>
+
+  <!-- THE TEAM -->
+  <section class="team" id="team">
+    <header class="sec-head">
+      <p class="kicker">The whole team</p>
+      <h2>No assistants. No hand&#8209;offs.<br><em>Just us.</em></h2>
+    </header>
+    <div class="duo">
+      <% site.agents.forEach((a, i) => { %>
+      <article class="agent agent-<%= a.id %>">
+        <figure><img src="<%= a.photo %>" alt="<%= a.name %>, Rochester Realtor" width="640" height="800" loading="lazy"></figure>
+        <div class="agent-body">
+          <p class="agent-num"><%= a.short %></p>
+          <h3><%= a.name %></h3>
+          <p class="agent-title"><%= a.title %> · <%= b.name %></p>
+          <p><%= a.bio %></p>
+          <div class="agent-links">
+            <% if (a.phoneHref) { %><a class="chip" href="tel:<%= a.phoneHref %>">Call <%= a.short %></a><a class="chip" href="sms:<%= a.phoneHref %>">Text</a><% } %>
+            <% if (a.email) { %><a class="chip" href="mailto:<%= a.email %>">Email</a><% } %>
+            <a class="chip" href="#contact" data-pick-agent="<%= a.id %>">Message <%= a.short %></a>
+            <% if (a.instagram) { %><a class="chip chip-ig" href="https://www.instagram.com/<%= a.instagram %>/" target="_blank" rel="noopener">@<%= a.instagram %></a><% } %>
+          </div>
+        </div>
+      </article>
+      <% }) %>
+    </div>
+  </section>
+
+  <!-- THE LETTER -->
+  <section class="letter" aria-labelledby="letter-h">
+    <div class="letter-card">
+      <p class="kicker kicker-gold">A note from us</p>
+      <h2 id="letter-h"><%= site.letter.heading %></h2>
+      <% site.letter.paragraphs.forEach((p, i) => { %><p<%- i === 0 ? ' class="lede"' : '' %>><%= p %></p><% }) %>
+      <p class="letter-sign"><%= site.letter.signoff %><br><span>Gabby &amp; Mo</span></p>
+    </div>
+  </section>
+
+  <!-- SELL / BUY -->
+  <section class="paths" aria-label="Sell or buy">
+    <div class="path path-sell" id="sell">
+      <p class="kicker">Selling</p>
+      <h2>What's your house <em>actually</em> worth?</h2>
+      <p>Not a website guess. One of us looks at your home and the Rochester sales around it, then gets back to you with a real number and a plan to get it.</p>
+      <form class="lead-form" method="post" action="/lead" data-lead>
+        <input type="hidden" name="kind" value="value">
+        <input type="hidden" name="agent" value="either">
+        <label class="full">Property address<input name="address" required autocomplete="street-address" placeholder="123 Main St, Rochester"></label>
+        <label>Your name<input name="name" required autocomplete="name"></label>
+        <label>Phone or email<input name="phone" required autocomplete="tel" placeholder="So we can send your number"></label>
+        <label class="full">When are you thinking?
+          <select name="timeline"><option>Just curious</option><option>In the next 3 months</option><option>3–6 months</option><option>6–12 months</option></select>
+        </label>
+        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn btn-gold full" type="submit">Get my home value</button>
+        <p class="form-msg" role="status"></p>
+      </form>
+    </div>
+    <div class="path path-buy" id="buy">
+      <p class="kicker kicker-gold">Buying</p>
+      <h2>Tell us what home looks like.</h2>
+      <p>First place, bigger place, or the forever place: tell us what you want and we'll go find it with you.</p>
+      <form class="lead-form" method="post" action="/lead" data-lead>
+        <input type="hidden" name="kind" value="buy">
+        <input type="hidden" name="agent" value="either">
+        <label>Price range
+          <select name="budget"><option>Under $200k</option><option>$200k–$300k</option><option>$300k–$450k</option><option>$450k–$650k</option><option>$650k+</option></select>
+        </label>
+        <label>Timeline
+          <select name="timeline"><option>ASAP</option><option>In the next 3 months</option><option>3–6 months</option><option>Just starting to look</option></select>
+        </label>
+        <label>Your name<input name="name" required autocomplete="name"></label>
+        <label>Phone or email<input name="phone" required autocomplete="tel"></label>
+        <label class="full">Must-haves (optional)<input name="message" placeholder="3 bed, a yard, near Greece schools…"></label>
+        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn btn-paper full" type="submit">Start my search</button>
+        <p class="form-msg" role="status"></p>
+      </form>
+      <a class="listings-link" href="<%= b.url %>listing" target="_blank" rel="noopener">Or browse every listing at <%= b.name %> →</a>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="reviews" aria-labelledby="rev-h">
+    <figure class="rev-photo"><img src="/img/mo-review.jpg" alt="Mo on the phone with a client during a showing" width="900" height="900" loading="lazy"></figure>
+    <div class="rev-copy">
+      <p class="kicker">What clients say</p>
+      <h2 id="rev-h">“5 out of 5,<br><em>10 out of 10.</em>”</h2>
+      <% site.reviews.forEach(r => { %>
+        <blockquote><p><%= r.quote %></p><footer><%= r.who %> · worked with <%= r.agent === 'mo' ? 'Mo' : 'Gabby' %></footer></blockquote>
+      <% }) %>
+    </div>
+  </section>
+
+  <!-- LIVE FEED -->
+  <section class="feed" id="feed" aria-labelledby="feed-h">
+    <header class="sec-head sec-head-row">
+      <div>
+        <p class="kicker">Live from Instagram</p>
+        <h2 id="feed-h">Straight from <em>the feed.</em></h2>
+      </div>
+      <div class="tabs" role="tablist">
+        <% site.agents.forEach((a, i) => { %>
+          <button role="tab" class="tab<%= i === 0 ? ' on' : '' %>" aria-selected="<%= i === 0 %>" data-feed="<%= a.id %>">@<%= a.instagram %></button>
+        <% }) %>
+      </div>
+    </header>
+    <% site.agents.forEach((a, i) => { %>
+      <div class="feed-panel" data-panel="<%= a.id %>" data-handle="<%= a.instagram %>" <%= i === 0 ? '' : 'hidden' %>>
+        <div class="feed-grid" aria-live="polite"><div class="feed-loading">Loading <%= a.short %>'s latest posts…</div></div>
+        <script type="application/json" class="feed-backup"><%- JSON.stringify((social.instagramPosts || {})[a.id] || []) %></script>
+        <a class="btn btn-line feed-follow" href="https://www.instagram.com/<%= a.instagram %>/" target="_blank" rel="noopener">Follow <%= a.short %> on Instagram</a>
+      </div>
+    <% }) %>
+    <% if (social.facebookPage) { %>
+      <div class="fb-wrap">
+        <iframe title="Facebook feed" loading="lazy" src="https://www.facebook.com/plugins/page.php?href=<%= encodeURIComponent(social.facebookPage) %>&tabs=timeline&width=500&height=600&small_header=true&adapt_container_width=true&hide_cover=false" width="500" height="600" style="border:none;overflow:hidden" allow="encrypted-media"></iframe>
+      </div>
+    <% } %>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact" aria-labelledby="contact-h">
+    <div class="contact-copy">
+      <p class="kicker kicker-gold">Say hi</p>
+      <h2 id="contact-h">Let's talk about<br><em>your move.</em></h2>
+      <p>Buying, selling, or just wondering what your street is worth: send it over. One of us will get back to you personally.</p>
+      <ul class="contact-list">
+        <% site.agents.forEach(a => { %>
+          <li><strong><%= a.short %></strong>
+            <% if (a.phoneHref) { %><a href="tel:<%= a.phoneHref %>"><%= a.phone %></a><% } %>
+            <% if (a.email) { %><a href="mailto:<%= a.email %>"><%= a.email %></a><% } %>
+            <a href="https://www.instagram.com/<%= a.instagram %>/" target="_blank" rel="noopener">@<%= a.instagram %></a>
+          </li>
+        <% }) %>
+        <li><strong>Office</strong><a href="tel:<%= b.phoneHref %>"><%= b.phone %></a><span><%= b.name %></span></li>
+      </ul>
+    </div>
+    <form class="lead-form contact-form" method="post" action="/lead" data-lead id="contact-form">
+      <fieldset class="full who">
+        <legend>Who do you want to talk to?</legend>
+        <label class="pill"><input type="radio" name="agent" value="either" checked><span>Either of us</span></label>
+        <% site.agents.forEach(a => { %>
+          <label class="pill"><input type="radio" name="agent" value="<%= a.id %>"><span><%= a.short %></span></label>
+        <% }) %>
+      </fieldset>
+      <label class="full">I'm looking to…
+        <select name="kind"><option value="buy">Buy a home</option><option value="sell">Sell my home</option><option value="value">Find out what my home is worth</option><option value="hello">Just ask a question</option></select>
+      </label>
+      <label>Name<input name="name" required autocomplete="name"></label>
+      <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
+      <label class="full">Email<input name="email" type="email" autocomplete="email"></label>
+      <label class="full">Anything we should know?<textarea name="message" rows="4"></textarea></label>
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn btn-gold full" type="submit">Send it</button>
+      <p class="form-msg<%= sent ? ' ok' : '' %>" role="status"><%= sent ? 'Got it! We’ll be in touch soon.' : '' %></p>
+    </form>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-grid">
+    <div>
+      <p class="wordmark wordmark-foot">Gabby <em>&amp;</em> Mo</p>
+      <p><%= gabby.name %> &amp; <%= mo.name %><br>Licensed Real Estate Salespersons</p>
+    </div>
+    <div>
+      <p class="foot-h">Brokerage</p>
+      <p><a href="<%= b.url %>" target="_blank" rel="noopener"><%= b.name %></a><br>
+        <% b.offices.forEach(o => { %><%= o %><br><% }) %>
+        <a href="tel:<%= b.phoneHref %>"><%= b.phone %></a></p>
+    </div>
+    <div>
+      <p class="foot-h">Fair housing</p>
+      <p><a href="<%= b.fairHousingUrl %>" target="_blank" rel="noopener">NYS Fair Housing Notice</a><br>
+        <a href="<%= b.sopUrl %>" target="_blank" rel="noopener">Standard Operating Procedures</a><br>
+        <span class="eho"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2 1 10h3v11h16V10h3L12 2Zm-5 11h10v2H7v-2Zm0 4h10v2H7v-2Z" fill="currentColor"/></svg> Equal Housing Opportunity</span></p>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <p>© <%= new Date().getFullYear() %> <%= site.teamName %>. Listing information is deemed reliable but not guaranteed.</p>
+    <a class="credit" href="https://getrealeasysites.com" target="_blank" rel="noopener">Website by Real Easy Sites</a>
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Quick actions">
+  <a href="<%= callHref %>">Call</a>
+  <a href="#sell">Home value</a>
+  <a href="#contact">Message</a>
+</nav>
+
+<script src="/js/site.js?v=1" defer></script>
+</body>
+</html>

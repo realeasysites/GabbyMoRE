@@ -1,0 +1,93 @@
+<%
+  const KIND = { buy: 'Buying', sell: 'Selling', value: 'Home value', hello: 'Question' };
+  const WHO = { gabby: 'Gabby', mo: 'Mo', either: 'Either' };
+  const counts = leads.reduce((m, l) => (m[l.status] = (m[l.status] || 0) + 1, m), {});
+  const fmt = d => new Date(d.replace(' ', 'T') + 'Z').toLocaleString('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+%><!doctype html>
+<html lang="en"><head><%- include('partials/admin-head') %><title>Leads | Gabby & Mo</title>
+<style>
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+  .filters a{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;text-decoration:none;font-weight:600;font-size:13px}
+  .filters a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .lead-top{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+  .lead-top h2{font-size:26px}
+  .tag{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:var(--paper)}
+  .tag.new{background:var(--gold);color:#fff}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px 18px;margin:12px 0}
+  .grid b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .msg{background:var(--paper);border-radius:8px;padding:10px 12px;white-space:pre-wrap;margin:8px 0 12px}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start}
+  .row select{width:auto}.row textarea{flex:1;min-width:220px;min-height:42px}
+  .summary{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:18px}
+  .summary div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 18px}
+  .summary strong{display:block;font-family:"Instrument Serif",serif;font-size:32px;font-weight:400}
+</style></head>
+<body>
+  <div class="bar">
+    <h1>Gabby <em>&amp;</em> Mo · Leads</h1>
+    <a class="btn line sp" href="/admin/leads.csv">Download CSV</a>
+    <a class="btn line" href="/" target="_blank">View site</a>
+    <form method="post" action="/admin/logout" style="margin:0"><button class="btn line">Sign out</button></form>
+  </div>
+  <div class="wrap">
+    <% if (!persistent) { %><div class="warn"><strong>Heads up:</strong> leads are on temporary storage. Before launch, attach a disk on Render and set DB_PATH=/var/data/gabbymo.db so leads survive updates.</div><% } %>
+    <% if (!emailOn) { %><div class="warn">Email alerts are off. Set SMTP_USER, SMTP_PASS and NOTIFY_EMAIL to get an email for every new lead.</div><% } %>
+
+    <div class="summary">
+      <div><strong><%= leads.length %></strong><span class="muted"><%= filter ? KIND[filter] : 'All' %> leads</span></div>
+      <div><strong><%= counts.new || 0 %></strong><span class="muted">New</span></div>
+      <div><strong><%= counts.active || 0 %></strong><span class="muted">Active</span></div>
+      <div><strong><%= counts.closed || 0 %></strong><span class="muted">Closed</span></div>
+    </div>
+
+    <div class="filters">
+      <a href="/admin" class="<%= !filter ? 'on' : '' %>">All</a>
+      <% Object.entries(KIND).forEach(([k, v]) => { %><a href="/admin?kind=<%= k %>" class="<%= filter === k ? 'on' : '' %>"><%= v %></a><% }) %>
+    </div>
+
+    <% if (!leads.length) { %><div class="card muted">No leads yet. They'll show up here the moment someone fills out a form on the site.</div><% } %>
+    <% leads.forEach(l => { %>
+      <div class="card" id="lead-<%= l.id %>">
+        <div class="lead-top">
+          <h2><%= l.name %></h2>
+          <span class="tag <%= l.status === 'new' ? 'new' : '' %>"><%= l.status %></span>
+          <span class="tag"><%= KIND[l.kind] || l.kind %></span>
+          <span class="tag">For <%= WHO[l.agent] || 'Either' %></span>
+          <span class="muted" style="margin-left:auto"><%= fmt(l.created_at) %></span>
+        </div>
+        <div class="grid">
+          <% if (l.phone) { %><div><b>Phone</b><a href="tel:<%= l.phone %>"><%= l.phone %></a> · <a href="sms:<%= l.phone %>">text</a></div><% } %>
+          <% if (l.email) { %><div><b>Email</b><a href="mailto:<%= l.email %>"><%= l.email %></a></div><% } %>
+          <% if (l.address) { %><div><b>Property</b><%= l.address %></div><% } %>
+          <% if (l.timeline) { %><div><b>Timeline</b><%= l.timeline %></div><% } %>
+          <% if (l.budget) { %><div><b>Budget</b><%= l.budget %></div><% } %>
+        </div>
+        <% if (l.message) { %><div class="msg"><%= l.message %></div><% } %>
+        <form class="row" method="post" action="/admin/lead/<%= l.id %>">
+          <select name="status"><% ['new','contacted','active','closed','not a lead'].forEach(s => { %><option <%= l.status === s ? 'selected' : '' %>><%= s %></option><% }) %></select>
+          <textarea name="notes" placeholder="Private notes"><%= l.notes || '' %></textarea>
+          <button class="btn">Save</button>
+        </form>
+        <form method="post" action="/admin/lead/<%= l.id %>/delete" onsubmit="return confirm('Delete this request for good?')" style="margin-top:8px">
+          <button class="btn danger">Delete</button>
+        </form>
+      </div>
+    <% }) %>
+
+    <h2 id="instagram" style="font-size:34px;margin:44px 0 6px">Instagram feeds</h2>
+    <p class="muted" style="margin-top:0">Each of you connects your own Instagram once. The site then shows your latest posts automatically and keeps the connection fresh on its own.</p>
+    <% if (saved === 'ig') { %><div class="ok">Saved. Your feed will refresh on the site within a minute.</div><% } %>
+    <% site.agents.forEach(a => { const s = igStatus[a.id]; %>
+      <div class="card">
+        <div class="lead-top"><h2><%= a.short %></h2><span class="muted">@<%= a.instagram %></span>
+          <span class="tag <%= s.connected && !s.lastError ? '' : 'new' %>" style="margin-left:auto"><%= s.connected ? (s.lastError ? 'Connected, last pull failed' : 'Connected') : 'Not connected' %></span></div>
+        <form class="row" method="post" action="/admin/instagram" style="margin-top:12px">
+          <input type="hidden" name="agent" value="<%= a.id %>">
+          <input name="token" type="password" placeholder="Paste Instagram access token" autocomplete="off" style="flex:1;min-width:220px">
+          <button class="btn">Save</button>
+        </form>
+      </div>
+    <% }) %>
+    <p class="muted">Needs a Business or Creator Instagram account. Real Easy Sites handles the one-time setup.</p>
+  </div>
+</body></html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><%- include('partials/admin-head') %><title>Sign in | Gabby & Mo</title></head>
+<body>
+  <div class="wrap" style="max-width:420px;padding-top:12vh">
+    <div class="card">
+      <h1 style="font-size:36px;margin-bottom:6px">Gabby <em style="color:var(--gold)">&amp;</em> Mo</h1>
+      <p class="muted" style="margin-top:0">Lead dashboard</p>
+      <% if (!configured) { %>
+        <div class="warn">The dashboard is locked until ADMIN_PASSWORD (8+ characters) and SESSION_SECRET (16+ characters) are set on the server.</div>
+      <% } %>
+      <% if (error) { %><div class="warn"><%= error %></div><% } %>
+      <form method="post" action="/admin/login">
+        <label for="pw" class="muted">Password</label>
+        <input id="pw" name="password" type="password" autocomplete="current-password" required autofocus style="margin:6px 0 14px">
+        <button class="btn" type="submit" style="width:100%;padding:12px">Sign in</button>
+      </form>
+    </div>
+  </div>
+</body></html>

@@ -32,7 +32,7 @@
     url: siteUrl + '/',
     image: siteUrl + '/img/team.jpg',
     telephone: b.phone,
-    areaServed: 'Rochester, NY',
+    areaServed: site.serviceArea.map(t => t + ', NY'),
     parentOrganization: { '@type': 'RealEstateAgent', name: b.name, url: b.url },
     address: { '@type': 'PostalAddress', streetAddress: '574 Empire Blvd', addressLocality: 'Rochester', addressRegion: 'NY', postalCode: '14609', addressCountry: 'US' },
     sameAs: site.agents.flatMap(a => [a.instagram && 'https://www.instagram.com/' + a.instagram, a.tiktok && 'https://www.tiktok.com/@' + a.tiktok, a.facebook]).filter(Boolean)
@@ -102,6 +102,7 @@
             <% if (a.phoneHref) { %><a class="chip" href="tel:<%= a.phoneHref %>">Call <%= a.short %></a><a class="chip" href="sms:<%= a.phoneHref %>">Text</a><% } %>
             <% if (a.email) { %><a class="chip" href="mailto:<%= a.email %>">Email</a><% } %>
             <a class="chip" href="#contact" data-pick-agent="<%= a.id %>">Message <%= a.short %></a>
+            <% if (a.zillow) { %><a class="chip" href="<%= a.zillow %>" target="_blank" rel="noopener">Zillow reviews</a><% } %>
             <% if (a.instagram) { %><a class="chip chip-ig" href="https://www.instagram.com/<%= a.instagram %>/" target="_blank" rel="noopener">@<%= a.instagram %></a><% } %>
           </div>
         </div>
@@ -208,7 +209,7 @@
     <div class="contact-copy">
       <p class="kicker kicker-gold">Say hi</p>
       <h2 id="contact-h">Let's talk about<br><em>your move.</em></h2>
-      <p>Buying, selling, or just wondering what your street is worth: send it over. One of us will get back to you personally.</p>
+      <p>Rochester, <%= site.serviceArea.slice(1).join(", ") %> and everywhere in between. Buying, selling, or just wondering what your street is worth: send it over. One of us will get back to you personally.</p>
       <ul class="contact-list">
         <% site.agents.forEach(a => { %>
           <li><strong><%= a.short %></strong>
@@ -246,7 +247,7 @@
   <div class="foot-grid">
     <div>
       <p class="wordmark wordmark-foot">Gabby <em>&amp;</em> Mo</p>
-      <p><%= gabby.name %> &amp; <%= mo.name %><br>Licensed Real Estate Salespersons</p>
+      <p><% site.agents.forEach(a => { %><%= a.name %><br><span style="opacity:.6">Licensed Real Estate Salesperson<% if (a.license) { %> · NY Lic. #<%= a.license %><% } %></span><br><% }) %></p>
     </div>
     <div>
       <p class="foot-h">Brokerage</p>

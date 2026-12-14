@@ -62,6 +62,11 @@
 
   async function loadFeed(id) {
     if (loaded[id]) return; loaded[id] = true;
+    if (id === 'fb') {
+      const w = document.querySelector('.fb-wrap');
+      w.innerHTML = `<iframe title="Gabby on Facebook" src="${w.dataset.src}" width="500" height="700" style="border:none;overflow:hidden;max-width:100%" scrolling="no" allow="encrypted-media" loading="lazy"></iframe>`;
+      return;
+    }
     const panel = document.querySelector(`.feed-panel[data-panel="${id}"]`);
     const grid = panel.querySelector('.feed-grid');
     const handle = panel.dataset.handle;

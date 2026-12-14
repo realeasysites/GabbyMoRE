@@ -213,6 +213,7 @@
         <% site.agents.forEach((a, i) => { %>
           <button role="tab" class="tab<%= i === 0 ? ' on' : '' %>" aria-selected="<%= i === 0 %>" data-feed="<%= a.id %>">@<%= a.instagram %></button>
         <% }) %>
+        <% if (social.facebookPage) { %><button role="tab" class="tab" aria-selected="false" data-feed="fb">Facebook</button><% } %>
       </div>
     </header>
     <% site.agents.forEach((a, i) => { %>
@@ -223,8 +224,9 @@
       </div>
     <% }) %>
     <% if (social.facebookPage) { %>
-      <div class="fb-wrap">
-        <iframe title="Facebook feed" loading="lazy" src="https://www.facebook.com/plugins/page.php?href=<%= encodeURIComponent(social.facebookPage) %>&tabs=timeline&width=500&height=600&small_header=true&adapt_container_width=true&hide_cover=false" width="500" height="600" style="border:none;overflow:hidden" allow="encrypted-media"></iframe>
+      <div class="feed-panel" data-panel="fb" hidden>
+        <div class="fb-wrap" data-src="https://www.facebook.com/plugins/page.php?href=<%= encodeURIComponent(social.facebookPage) %>&tabs=timeline&width=500&height=700&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=false"></div>
+        <a class="btn btn-line feed-follow" href="<%= social.facebookPage %>" target="_blank" rel="noopener">Follow <%= social.facebookLabel || 'us' %></a>
       </div>
     <% } %>
   </section>

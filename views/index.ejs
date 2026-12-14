@@ -191,7 +191,7 @@
       <% if ((social.reviewPosts || []).length) { %>
         <p class="rev-more">More from Mo's clients, straight from Instagram:</p>
         <div class="rev-embeds">
-          <% social.reviewPosts.forEach(u => { %><blockquote class="instagram-media" data-instgrm-permalink="<%= u %>" data-instgrm-version="14" data-instgrm-captioned></blockquote><% }) %>
+          <% social.reviewPosts.forEach(u => { %><blockquote class="instagram-media" data-instgrm-permalink="<%= u %>" data-instgrm-version="14" data-instgrm-captioned><a href="<%= u %>" target="_blank" rel="noopener">Read this review on Instagram →</a></blockquote><% }) %>
         </div>
       <% } %>
     </div>

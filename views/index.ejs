@@ -51,7 +51,11 @@
     <a href="#feed">The feed</a>
     <a href="#contact">Contact</a>
   </nav>
-  <a class="btn btn-ink top-call" href="<%= callHref %>">Call us</a>
+  <div class="top-calls">
+    <% site.agents.filter(a => a.phoneHref).forEach((a, i) => { %>
+      <a class="btn <%= i === 0 ? 'btn-ink' : 'btn-gold' %> top-call" href="tel:<%= a.phoneHref %>" aria-label="Call <%= a.short %> at <%= a.phone %>"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg><span>Call <%= a.short %></span></a>
+    <% }) %>
+  </div>
 </header>
 
 <main id="main">
@@ -64,7 +68,7 @@
         <span class="cover-l1">Gabby</span>
         <span class="cover-l2"><em>&amp;</em> Mo</span>
       </h1>
-      <p class="cover-sub">Two people. One phone call. Every Rochester deal handled like it's our own house on the line.</p>
+      <p class="cover-sub">Two people, one team. Every Rochester deal handled like it's our own house on the line.</p>
       <div class="cover-ctas">
         <a class="btn btn-ink" href="#sell">What's my home worth?</a>
         <a class="btn btn-line" href="#buy">Start my search</a>
@@ -302,8 +306,7 @@
 </footer>
 
 <nav class="dock" aria-label="Quick actions">
-  <a href="<%= callHref %>">Call</a>
-  <a href="#sell">Home value</a>
+  <% site.agents.filter(a => a.phoneHref).forEach(a => { %><a href="tel:<%= a.phoneHref %>">Call <%= a.short %></a><% }) %>
   <a href="#contact">Message</a>
 </nav>
 
